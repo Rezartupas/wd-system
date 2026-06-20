@@ -1,0 +1,310 @@
+/* =============================================
+   TAILWIND CSS v4 ENTRY
+============================================= */
+@import "tailwindcss";
+
+/* =============================================
+   BRAND THEME TOKENS
+   Defined here → become Tailwind utilities:
+   bg-brand-green, text-bg-card, etc.
+============================================= */
+@theme {
+  /* Brand gradient colors */
+  --color-brand-green: #52c277;
+  --color-brand-teal:  #2bbda4;
+  --color-brand-blue:  #3a9bd5;
+
+  /* Surface / Background */
+  --color-bg-page:         #0b1220;
+  --color-bg-card:         #111827;
+  --color-bg-card-border:  #1e2d3d;
+  --color-bg-input:        #0d1b2a;
+  --color-bg-input-focus:  #0f2035;
+
+  /* Text */
+  --color-text-primary:   #f0f6ff;
+  --color-text-secondary: #8ba0b8;
+  --color-text-muted:     #4a637c;
+  --color-text-link:      #4aaee8;
+
+  /* Status */
+  --color-error:          #f87171;
+
+  /* Border radius */
+  --radius-card:  28px;
+  --radius-input: 14px;
+
+  /* Font */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Animations */
+  --animate-float-orb:   floatOrb 8s ease-in-out infinite alternate;
+  --animate-card-in:     cardIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-logo-bounce: logoBounce 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  --animate-fade-up:     fadeUp 0.5s ease both;
+  --animate-shake:       shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  --animate-spin-dash:   spinDash 1s linear infinite;
+}
+
+/* =============================================
+   KEYFRAME ANIMATIONS
+============================================= */
+@keyframes floatOrb {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(30px, 20px) scale(1.08); }
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(28px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes logoBounce {
+  from { opacity: 0; transform: scale(0.7) translateY(-10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+  10%, 90%      { transform: translateX(-2px); }
+  20%, 80%      { transform: translateX(3px);  }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60%      { transform: translateX(4px);  }
+}
+
+@keyframes spinDash {
+  from { stroke-dashoffset: 36; }
+  to   { stroke-dashoffset: 0;  }
+}
+
+/* =============================================
+   CUSTOM UTILITIES
+   Things that can't be expressed with
+   Tailwind utility classes alone.
+============================================= */
+@layer utilities {
+
+  /* Gradient background shorthand */
+  .gradient-brand {
+    background: linear-gradient(135deg, #52c277 0%, #2bbda4 50%, #3a9bd5 100%);
+  }
+
+  /* Gradient text effect */
+  .gradient-text {
+    background: linear-gradient(135deg, #52c277 0%, #2bbda4 50%, #3a9bd5 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Card top accent stripe */
+  .card-stripe::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(135deg, #52c277 0%, #2bbda4 50%, #3a9bd5 100%);
+    border-radius: 28px 28px 0 0;
+  }
+
+  /* Card corner glow */
+  .card-corner-glow::after {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, #3a9bd520, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Logo glow ring on hover */
+  .logo-glow::before {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #52c27740 0%, #2bbda440 50%, #3a9bd540 100%);
+    filter: blur(12px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .logo-glow:hover::before {
+    opacity: 1;
+  }
+
+  /* Spinner circle animation */
+  .spinner-circle {
+    animation: spinDash 1s linear infinite;
+    transform-origin: center;
+  }
+
+  /* Mesh radial background */
+  .bg-mesh::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 20%, #52c27714 0%, transparent 60%),
+      radial-gradient(ellipse 60% 70% at 90% 80%, #3a9bd518 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 50% 50%, #2bbda40c 0%, transparent 60%);
+  }
+}
+
+/* =============================================
+   BASE STYLES
+============================================= */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg-page);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Custom checkbox reset */
+  input[type="checkbox"] {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  /* Remove default input styles */
+  input[type="email"],
+  input[type="password"],
+  input[type="text"] {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}
+
+/* =============================================
+   LOGIN PAGE — DUAL CONTAINER LAYOUT
+   .login-panel  → left side (form)
+   .video-panel  → right side (ambient video)
+============================================= */
+@layer utilities {
+
+  /* ── Left / form panel ── */
+  .login-panel {
+    /* Full width on mobile; fixed 480 px on lg+ */
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+    /* Keep a comfortable max on very wide viewports */
+    max-width: 100%;
+  }
+
+  @media (min-width: 1024px) {
+    .login-panel {
+      flex: 0 0 480px;
+      max-width: 480px;
+      padding: 2rem 2.5rem;
+      border-right: 1px solid var(--color-bg-card-border);
+    }
+  }
+
+  .login-panel__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    width: 100%;
+    max-width: 440px;
+  }
+
+  /* ── Right / video panel ── */
+  .video-panel {
+    /* Hidden on small screens */
+    display: none;
+    position: relative;
+    overflow: hidden;
+    flex: 1 1 0%;
+    min-height: 100vh;
+    background-color: var(--color-bg-card);
+  }
+
+  @media (min-width: 1024px) {
+    .video-panel {
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+    }
+  }
+
+  /* Full-bleed video fill */
+  .video-panel__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Slight desaturation keeps it from fighting the card */
+    filter: saturate(0.7) brightness(0.55);
+    pointer-events: none;
+  }
+
+  /* Gradient overlay — matches brand palette, cohesive with left panel */
+  .video-panel__overlay {
+    position: absolute;
+    inset: 0;
+    /* Left edge blends into the login panel's border */
+    background:
+      linear-gradient(to right, var(--color-bg-page) 0%, transparent 18%),
+      linear-gradient(to top, var(--color-bg-page) 0%, transparent 40%),
+      linear-gradient(135deg, #52c27710 0%, #2bbda408 50%, #3a9bd510 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Caption positioned bottom-left over the overlay */
+  .video-panel__caption {
+    position: relative;
+    z-index: 2;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .video-panel__caption-title {
+    font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .video-panel__caption-sub {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    font-weight: 400;
+  }
+}
+
+/* =============================================
+   REDUCED MOTION PREFERENCE
+============================================= */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* Pause video for users who prefer reduced motion */
+  .video-panel__video {
+    animation: none !important;
+    /* We can't pause via CSS alone — handled in VideoPanel.jsx via JS */
+  }
+}
